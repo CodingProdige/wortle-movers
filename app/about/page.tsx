@@ -142,6 +142,7 @@ export default function AboutPage() {
             </p>
             <a
               href="/#contact"
+              data-quote-trigger
               className="mt-5 inline-flex h-12 items-center justify-center gap-3 rounded-[0.65rem] bg-[#FF7900] px-5 text-[0.92rem] font-black text-white shadow-[0_14px_30px_rgba(255,121,0,0.22)] transition hover:bg-[#f06f00] md:h-12 md:px-6"
             >
               <span>Get Instant Quote</span>

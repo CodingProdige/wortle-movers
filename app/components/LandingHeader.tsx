@@ -7,7 +7,7 @@ import WortelLogo from "./WortelLogo";
 const navItems = [
   { label: "How it works", href: "/#how-it-works", sectionId: "how-it-works" },
   { label: "Services", href: "/#services", sectionId: "services" },
-  { label: "Pricing", href: "/#pricing", sectionId: "pricing" },
+  { label: "Starting Rates", href: "/#rates", sectionId: "rates" },
   { label: "FAQs", href: "/#faqs", sectionId: "faqs" },
   { label: "About", href: "/about", path: "/about" },
   { label: "Contact", href: "/#contact", sectionId: "contact" },

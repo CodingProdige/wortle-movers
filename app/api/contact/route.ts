@@ -1,6 +1,9 @@
 import { FieldValue } from "firebase-admin/firestore";
 import { NextRequest, NextResponse } from "next/server";
 
+import { escapeHtml, sendEmail } from "@/lib/email";
+import { getNotificationEmailSettings } from "@/lib/email-notifications";
+import { sanitizeEmailInput, sanitizePhoneInput } from "@/lib/customer-input";
 import { db } from "@/lib/firebase-admin";
 
 export const runtime = "nodejs";
@@ -20,31 +23,6 @@ function cleanString(value: unknown, maxLength: number) {
 
 function isValidEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
-function parseEmailAddress(value: string, fallbackName: string) {
-  const match = value.match(/^(.*?)\s*<([^>]+)>$/);
-
-  if (match) {
-    return {
-      name: match[1].trim().replace(/^"|"$/g, "") || fallbackName,
-      email: match[2].trim(),
-    };
-  }
-
-  return {
-    name: fallbackName,
-    email: value.trim(),
-  };
-}
-
-function escapeHtml(value: string) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
 }
 
 function buildEmailBody({
@@ -103,55 +81,18 @@ async function sendContactEmail({
   message: string;
   sessionId: string;
 }) {
-  const apiKey = process.env.SENDGRID_API_KEY;
-
-  if (!apiKey) {
-    throw new Error("Email delivery is not configured. Add SENDGRID_API_KEY to the environment.");
-  }
-
   const { html, text } = buildEmailBody({ fullName, phone, email, service, message });
-  const from = parseEmailAddress(process.env.SENDGRID_FROM_EMAIL || "hello@wortelmovers.com", process.env.SENDGRID_FROM_NAME || "Wortel Movers");
-  const apiBaseUrl = process.env.SENDGRID_API_BASE_URL || "https://api.sendgrid.com";
+  const notifications = await getNotificationEmailSettings();
 
-  const response = await fetch(`${apiBaseUrl}/v3/mail/send`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      personalizations: [
-        {
-          to: [{ email: process.env.CONTACT_TO_EMAIL || "hello@wortelmovers.com" }],
-          subject: `New moving enquiry from ${fullName}`,
-          custom_args: {
-            sessionId,
-            source: "website-contact-form",
-          },
-        },
-      ],
-      from,
-      reply_to: { email, name: fullName },
-      content: [
-        {
-          type: "text/plain",
-          value: text,
-        },
-        {
-          type: "text/html",
-          value: html,
-        },
-      ],
-    }),
+  return sendEmail({
+    to: [{ email: process.env.CONTACT_TO_EMAIL || "hello@wortelmovers.com" }],
+    bcc: notifications.contactSubmissionBcc.map((email) => ({ email })),
+    subject: `New moving enquiry from ${fullName}`,
+    html,
+    text,
+    replyTo: { email, name: fullName },
+    customArgs: { sessionId, source: "website-contact-form" },
   });
-
-  const data = (await response.json().catch(() => null)) as { errors?: { message?: string }[] } | null;
-
-  if (!response.ok) {
-    throw new Error(data?.errors?.[0]?.message || "SendGrid rejected the message.");
-  }
-
-  return response.headers.get("x-message-id");
 }
 
 export async function POST(request: NextRequest) {
@@ -159,8 +100,8 @@ export async function POST(request: NextRequest) {
     const body = (await request.json()) as ContactPayload;
 
     const fullName = cleanString(body.fullName, 120);
-    const phone = cleanString(body.phone, 60);
-    const email = cleanString(body.email, 160);
+    const phone = sanitizePhoneInput("+27", cleanString(body.phone, 60));
+    const email = sanitizeEmailInput(body.email);
     const service = cleanString(body.service, 80);
     const message = cleanString(body.message, 1500);
     const sessionId = cleanString(body.sessionId, 120);

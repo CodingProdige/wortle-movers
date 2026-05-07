@@ -2,6 +2,8 @@
 
 import { FormEvent, useEffect, useState } from "react";
 
+import { PHONE_COUNTRY_CODES, sanitizeEmailInput, sanitizePhoneInput } from "@/lib/customer-input";
+
 const SUBMITTED_KEY = "wortel-contact-submitted";
 const SESSION_ID_KEY = "wortel-contact-session-id";
 
@@ -17,11 +19,6 @@ function getCookie(name: string) {
 
 function setSessionCookie(name: string, value: string) {
   document.cookie = `${name}=${encodeURIComponent(value)}; path=/; SameSite=Lax`;
-}
-
-function markSubmitted() {
-  sessionStorage.setItem(SUBMITTED_KEY, "true");
-  setSessionCookie(SUBMITTED_KEY, "true");
 }
 
 function getSessionId() {
@@ -43,33 +40,51 @@ function getSessionId() {
   return sessionId;
 }
 
+function rotateSessionId() {
+  const sessionId =
+    typeof crypto !== "undefined" && "randomUUID" in crypto
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+  sessionStorage.removeItem(SUBMITTED_KEY);
+  sessionStorage.setItem(SESSION_ID_KEY, sessionId);
+  setSessionCookie(SUBMITTED_KEY, "");
+  setSessionCookie(SESSION_ID_KEY, sessionId);
+  return sessionId;
+}
+
 export default function ContactForm() {
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     getSessionId();
-
-    if (sessionStorage.getItem(SUBMITTED_KEY) === "true" || getCookie(SUBMITTED_KEY) === "true") {
-      setSubmitState("success");
-    }
+    sessionStorage.removeItem(SUBMITTED_KEY);
+    setSessionCookie(SUBMITTED_KEY, "");
   }, []);
+
+  useEffect(() => {
+    if (submitState !== "success") {
+      return;
+    }
+
+    const timeout = window.setTimeout(() => {
+      rotateSessionId();
+      setSubmitState("idle");
+    }, 4500);
+
+    return () => window.clearTimeout(timeout);
+  }, [submitState]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setErrorMessage("");
-
-    if (sessionStorage.getItem(SUBMITTED_KEY) === "true" || getCookie(SUBMITTED_KEY) === "true") {
-      setSubmitState("success");
-      return;
-    }
 
     const form = event.currentTarget;
     const formData = new FormData(form);
     const honeypot = String(formData.get("company") || "").trim();
 
     if (honeypot) {
-      markSubmitted();
       setSubmitState("success");
       form.reset();
       return;
@@ -77,8 +92,8 @@ export default function ContactForm() {
 
     const payload = {
       fullName: String(formData.get("fullName") || "").trim(),
-      phone: String(formData.get("phone") || "").trim(),
-      email: String(formData.get("email") || "").trim(),
+      phone: sanitizePhoneInput(String(formData.get("phoneCountryCode") || "+27"), formData.get("phoneNumber")),
+      email: sanitizeEmailInput(formData.get("email")),
       service: String(formData.get("service") || "").trim(),
       message: String(formData.get("message") || "").trim(),
       sessionId: getSessionId(),
@@ -102,7 +117,7 @@ export default function ContactForm() {
       });
 
       if (response.status === 409) {
-        markSubmitted();
+        rotateSessionId();
         setSubmitState("success");
         form.reset();
         return;
@@ -113,7 +128,7 @@ export default function ContactForm() {
         throw new Error(data?.error || "We could not send your message. Please try again.");
       }
 
-      markSubmitted();
+      rotateSessionId();
       setSubmitState("success");
       form.reset();
     } catch (error) {
@@ -128,8 +143,18 @@ export default function ContactForm() {
         <p className="text-[0.82rem] font-black uppercase tracking-[0.18em] text-[#FF7900]">Message received</p>
         <h3 className="mt-3 text-[1.7rem] font-black leading-8 text-[#071226]">Thank you. We&apos;ll be in touch soon.</h3>
         <p className="mt-4 text-[1rem] font-medium leading-7 text-[#071226]">
-          We have your moving request and will get back to you as soon as possible. To keep spam out, this form only accepts one message per browser session.
+          We have your moving request and will get back to you as soon as possible.
         </p>
+        <button
+          type="button"
+          className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-full border border-[#FF7900] px-5 text-[0.9rem] font-black text-[#FF7900] transition hover:bg-[#FFF3E7] sm:w-auto"
+          onClick={() => {
+            rotateSessionId();
+            setSubmitState("idle");
+          }}
+        >
+          Send another message
+        </button>
       </div>
     );
   }
@@ -153,12 +178,25 @@ export default function ContactForm() {
           placeholder="Full Name"
           autoComplete="name"
         />
-        <input
-          className="h-12 rounded-[0.75rem] border border-[#EBDDCB] bg-white px-4 text-[0.95rem] outline-none placeholder:text-[#6B7280]"
-          name="phone"
-          placeholder="Phone Number"
-          autoComplete="tel"
-        />
+        <div className="grid grid-cols-[7.25rem_minmax(0,1fr)] gap-2">
+          <select
+            className="h-12 min-w-0 rounded-[0.75rem] border border-[#EBDDCB] bg-white px-3 text-[0.86rem] font-bold text-[#071226] outline-none"
+            name="phoneCountryCode"
+            defaultValue="+27"
+            aria-label="Phone country code"
+          >
+            {PHONE_COUNTRY_CODES.map((country) => (
+              <option key={country.value} value={country.value}>{country.label}</option>
+            ))}
+          </select>
+          <input
+            className="h-12 min-w-0 rounded-[0.75rem] border border-[#EBDDCB] bg-white px-4 text-[0.95rem] outline-none placeholder:text-[#6B7280]"
+            name="phoneNumber"
+            placeholder="Phone Number"
+            inputMode="tel"
+            autoComplete="tel-national"
+          />
+        </div>
       </div>
       <input
         className="mt-3 h-12 w-full rounded-[0.75rem] border border-[#EBDDCB] bg-white px-4 text-[0.95rem] outline-none placeholder:text-[#6B7280]"

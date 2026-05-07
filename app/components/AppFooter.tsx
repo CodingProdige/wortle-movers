@@ -10,11 +10,11 @@ const footerLinks = [
   },
   {
     title: "Company",
-    links: ["About Us", "How It Works", "Pricing", "FAQs", "Contact Us"],
+    links: ["About Us", "How It Works", "Starting Rates", "FAQs", "Contact Us"],
   },
   {
     title: "Support",
-    links: ["Help Center", "Terms & Conditions", "Privacy Policy", "Insurance"],
+    links: ["Terms & Conditions", "Privacy Policy", "Insurance"],
   },
 ];
 
@@ -123,14 +123,15 @@ function getFooterHref(link: string) {
     "Furniture Delivery": "/#furniture-delivery",
     "About Us": "/about",
     "How It Works": "/#how-it-works",
-    Pricing: "/#pricing",
+    "Starting Rates": "/#rates",
     FAQs: "/#faqs",
     "Help Center": "/#contact",
     "Booking Guide": "/#how-it-works",
     "Terms & Conditions": "/#contact",
     "Privacy Policy": "/#contact",
-    Insurance: "/#pricing",
+    Insurance: "/#rates",
     "Contact Us": "/#contact",
+    Admin: "/admin",
   };
 
   return hrefs[link] || "#";
@@ -198,6 +199,7 @@ export default function AppFooter() {
 
           <a
           href="/#contact"
+            data-quote-trigger
             className="mt-5 inline-flex h-[3.35rem] w-full items-center justify-center gap-4 rounded-[0.95rem] bg-[#FF7900] px-6 text-[1rem] font-black text-white shadow-[0_16px_34px_rgba(255,121,0,0.24)] transition hover:bg-[#f06f00] md:mt-0 md:w-auto md:rounded-[1rem]"
           >
             <span>Get My Free Quote</span>
@@ -239,6 +241,9 @@ export default function AppFooter() {
 
             <div className="mt-7 text-center">
               <p className="text-[0.82rem] font-medium">&copy; 2024 Wortel Movers. All rights reserved.</p>
+              <a href="/admin" className="mt-2 inline-block text-[0.78rem] font-black text-[#8A93A3] transition hover:text-[#FF7900]">
+                Admin
+              </a>
               <p className="mt-3 flex items-center justify-center gap-2 text-[0.9rem] font-medium">
                 <Image src="/favicon_io/apple-touch-icon.png" alt="" width={22} height={22} className="h-5 w-5" />
                 Moving with care. Delivered with a smile.
@@ -276,13 +281,13 @@ export default function AppFooter() {
                 <h3 className="text-[0.88rem] font-black uppercase">Contact Us</h3>
                 <div className="mt-8 space-y-6">
                   {contactItems.map((item) => (
-                    <div key={`${item.title}-${item.description}`} className="grid grid-cols-[3.5rem_1fr] gap-4">
+                    <div key={`${item.title}-${item.description}`} className="grid min-w-0 grid-cols-[3.2rem_minmax(0,1fr)] gap-4">
                       <div className="flex h-11 w-11 items-center justify-center rounded-[0.75rem] border border-[#FFB46E] text-[#FF7900]">
                         {item.icon}
                       </div>
-                      <div>
-                        <p className="text-[0.95rem] font-black leading-5">{item.title}</p>
-                        {item.description ? <p className="mt-1 text-[0.85rem] font-medium leading-5">{item.description}</p> : null}
+                      <div className="min-w-0">
+                        <p className="break-words text-[0.95rem] font-black leading-5">{item.title}</p>
+                        {item.description ? <p className="mt-1 break-words text-[0.85rem] font-medium leading-5">{item.description}</p> : null}
                       </div>
                     </div>
                   ))}
@@ -291,7 +296,12 @@ export default function AppFooter() {
             </div>
 
             <div className="mt-16 flex items-center justify-between border-t border-[#E6D8C8] pt-9">
-              <p className="text-[0.85rem] font-medium">&copy; 2024 Wortel Movers. All rights reserved.</p>
+              <p className="text-[0.85rem] font-medium">
+                &copy; 2024 Wortel Movers. All rights reserved.
+                <a href="/admin" className="ml-4 font-black text-[#8A93A3] transition hover:text-[#FF7900]">
+                  Admin
+                </a>
+              </p>
               <p className="flex items-center gap-3 text-[0.95rem] font-medium">
                 <Image src="/favicon_io/apple-touch-icon.png" alt="" width={28} height={28} className="h-7 w-7" />
                 Moving with care. Delivered with a smile.
