@@ -1,9 +1,7 @@
-import Image from "next/image";
-import ContactForm from "./components/ContactForm";
-import FaqSection from "./components/FaqSection";
-import FeatureCard from "./components/FeatureCard";
+import FeatureCard from "@/components/FeatureCard";
+import LandingHeader from "@/components/LandingHeader";
 
-const iconClass = "h-full w-full";
+const iconClass = "h-[54px] w-[54px]";
 
 const features = [
   {
@@ -44,7 +42,7 @@ const features = [
     ),
   },
   {
-    title: "Clear Starting Rates",
+    title: "Transparent Pricing",
     description: "No hidden fees. What you see is what you pay.",
     icon: (
       <svg className={iconClass} viewBox="0 0 54 54" fill="none" aria-hidden="true">
@@ -60,512 +58,44 @@ const features = [
   },
 ];
 
-const howItWorks = [
-  {
-    step: "1",
-    title: "Get a quote",
-    description: "Tell us where you're moving and get an instant price.",
-    image: "/carrots/carrot-pointing.png",
-    imageAlt: "Carrot pointing at an instant quote form",
-  },
-  {
-    step: "2",
-    title: "Book online",
-    description: "Choose a date and time that works for you.",
-    image: "/carrots/callendar-and-boxes.png",
-    imageAlt: "Moving calendar with boxes",
-  },
-  {
-    step: "3",
-    title: "We move you",
-    description: "Sit back and relax. We've got this!",
-    image: "/carrots/carrot-and-truck.png",
-    imageAlt: "Carrot mover standing beside a Wortel Movers truck",
-  },
-];
-
-const services = [
-  {
-    id: "house-moves",
-    title: "House Moving",
-    description: "From small apartments to large homes, we move you safely and efficiently.",
-    image: "/carrots/carrot-and-truck.png",
-    imageAlt: "Wortel Movers truck with carrot mover",
-    note: "Packing & unpacking Optional",
-  },
-  {
-    id: "office-moves",
-    title: "Office Moving",
-    description: "Minimize downtime. We relocate your office quickly and professionally.",
-    image: "/carrots/office-setup.png",
-    imageAlt: "Office desk and moving boxes",
-    note: "Weekend & after-hours moves",
-  },
-  {
-    id: "storage-moves",
-    title: "Storage Moves",
-    description: "Moving into or out of storage? We handle collection and delivery between homes and storage units with ease.",
-    image: "/carrots/storage-space.png",
-    imageAlt: "Storage unit with moving boxes",
-    note: "Storage unit pickups & drop-offs",
-  },
-  {
-    id: "furniture-delivery",
-    title: "Furniture Delivery",
-    description: "Need something delivered? We collect and deliver with care.",
-    image: "/carrots/furniture-moving.png",
-    imageAlt: "Carrot movers carrying a sofa",
-    note: "Same-day delivery available",
-  },
-];
-
-const assurances = [
-  {
-    title: "Fully Insured",
-    description: "Your belongings are in safe hands.",
-    icon: (
-      <svg viewBox="0 0 54 54" fill="none" aria-hidden="true">
-        <path
-          d="M27 5.5C32.7 10.4 39.1 12.7 45.5 12.7V26.7C45.5 38 37.8 47 27 50.5C16.2 47 8.5 38 8.5 26.7V12.7C14.9 12.7 21.3 10.4 27 5.5Z"
-          stroke="currentColor"
-          strokeWidth="4"
-          strokeLinejoin="round"
-        />
-        <path d="M18.5 27L24.4 32.9L36.5 21" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-  },
-  {
-    title: "On-Time Guarantee",
-    description: "We show up on time, every time.",
-    icon: (
-      <svg viewBox="0 0 54 54" fill="none" aria-hidden="true">
-        <circle cx="27" cy="27" r="22.5" stroke="currentColor" strokeWidth="4" />
-        <path d="M27 14.5V28.5L37 34.5" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-  },
-  {
-    title: "Friendly Team",
-    description: "Our movers are trained, careful & respectful.",
-    icon: (
-      <svg viewBox="0 0 54 54" fill="none" aria-hidden="true">
-        <circle cx="20" cy="20" r="7" stroke="currentColor" strokeWidth="4" />
-        <circle cx="37" cy="22" r="6" stroke="currentColor" strokeWidth="4" />
-        <path d="M8 45C8 36.7 13.4 31.5 20 31.5C26.6 31.5 32 36.7 32 45" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-        <path d="M30.5 34.5C32.2 33.4 34.4 32.8 37 32.8C42.5 32.8 47 37.2 47 44" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-      </svg>
-    ),
-  },
-  {
-    title: "Local Experts",
-    description: "Proudly serving Cape Town & Paarl.",
-    icon: (
-      <svg viewBox="0 0 54 54" fill="none" aria-hidden="true">
-        <path
-          d="M27 49C27 49 43 33.5 43 20.8C43 11.9 35.8 5.5 27 5.5C18.2 5.5 11 11.9 11 20.8C11 33.5 27 49 27 49Z"
-          stroke="currentColor"
-          strokeWidth="4"
-          strokeLinejoin="round"
-        />
-        <circle cx="27" cy="21.5" r="5" stroke="currentColor" strokeWidth="4" />
-      </svg>
-    ),
-  },
-];
-
-const pricingIncludes = [
-  assurances[0],
-  assurances[1],
-  assurances[2],
-  {
-    title: "No Hidden Fees",
-    description: "What you see is what you pay.",
-    icon: features[3].icon,
-  },
-];
-
-const contactMethods = [
-  {
-    title: "Call Us",
-    value: "082 722 3783",
-    description: "Mon - Sun: 7am - 8pm",
-    icon: (
-      <svg viewBox="0 0 54 54" fill="none" aria-hidden="true">
-        <path
-          d="M18.7 9.5L24.2 21L18.9 24.8C21.7 30.3 25.8 34.4 31.2 37.1L35 31.8L46.5 37.3C46.5 42.4 42.4 46.5 37.3 46.5C20.8 46.5 7.5 33.2 7.5 16.7C7.5 11.6 11.6 7.5 16.7 7.5C17.5 7.5 18.2 8.3 18.7 9.5Z"
-          stroke="currentColor"
-          strokeWidth="4"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ),
-  },
-  {
-    title: "WhatsApp Us",
-    value: "082 722 3783",
-    description: "Quick replies on WhatsApp",
-    icon: (
-      <svg viewBox="0 0 54 54" fill="none" aria-hidden="true">
-        <path
-          d="M10.5 45L13.5 35.5C11.8 32.7 10.9 29.5 10.9 26.1C10.9 16 19.1 7.8 29.2 7.8C39.3 7.8 47.5 16 47.5 26.1C47.5 36.2 39.3 44.4 29.2 44.4C25.8 44.4 22.6 43.5 19.9 41.9L10.5 45Z"
-          stroke="currentColor"
-          strokeWidth="4"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M22.3 18.5C22.8 17.5 23.5 17.4 24.3 17.9L26.5 21.8C26.8 22.4 26.7 23 26.2 23.5L25.1 24.7C26.5 27.5 28.8 29.7 31.6 31.1L32.8 30C33.3 29.5 33.9 29.4 34.5 29.7L38.4 31.9C38.9 32.7 38.8 33.4 37.8 33.9C35.3 35.3 31.2 34.5 27 30.3C22.7 26.1 20.9 21 22.3 18.5Z"
-          fill="currentColor"
-        />
-      </svg>
-    ),
-  },
-  {
-    title: "Email Us",
-    value: "hello@wortelmovers.com",
-    description: "We'll get back to you",
-    icon: (
-      <svg viewBox="0 0 54 54" fill="none" aria-hidden="true">
-        <rect x="8" y="13" width="38" height="28" rx="4" stroke="currentColor" strokeWidth="4" />
-        <path d="M10.5 16L27 29L43.5 16" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-  },
-  {
-    title: "Our Base",
-    value: "Cape Town, South Africa",
-    description: "Proudly serving Cape Town & Surrounding Areas",
-    icon: assurances[3].icon,
-  },
-];
-
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#FFF3E1] text-[#071226]">
-      <section className="relative min-h-[clamp(34.5rem,132vw,37.25rem)] overflow-hidden bg-[#87D7F5] md:h-[85vh] md:min-h-[720px]">
-        <div className="absolute inset-0 bg-[url('/backgrounds/primary-wortel-banner.png')] bg-cover bg-[position:61%_top] md:bg-top" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_34%_41%,rgba(255,255,255,0.96)_0%,rgba(255,255,255,0.72)_31%,rgba(255,255,255,0.2)_57%,rgba(255,255,255,0)_79%)] md:bg-[radial-gradient(circle_at_50%_43%,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.68)_24%,rgba(255,255,255,0.18)_52%,rgba(255,255,255,0)_74%)]" />
-        <div className="absolute inset-x-0 top-0 h-[240px] bg-[linear-gradient(180deg,rgba(255,255,255,0.72)_0%,rgba(255,255,255,0.38)_54%,rgba(255,255,255,0)_100%)] md:h-[180px] md:bg-[linear-gradient(180deg,rgba(255,255,255,0.56)_0%,rgba(255,255,255,0.28)_54%,rgba(255,255,255,0)_100%)]" />
-        <div className="absolute left-[clamp(1.8rem,7.6vw,2.65rem)] top-[clamp(12.1rem,45vw,13.3rem)] z-10 flex w-[min(24rem,calc(100%-3.6rem))] flex-col items-start text-left md:relative md:left-auto md:top-auto md:mx-auto md:h-full md:min-h-[720px] md:w-auto md:max-w-[690px] md:items-center md:justify-center md:px-5 md:pb-24 md:pt-28 md:text-center">
-          <h1 className="text-[clamp(3.72rem,15.6vw,4.78rem)] font-black leading-[0.84] tracking-normal text-[#071226] sm:text-[112px] lg:text-[148px]">
+      <section className="relative min-h-[760px] overflow-hidden bg-[#87D7F5] md:h-[85vh] md:min-h-[720px]">
+        <div className="absolute inset-0 bg-[url('/backgrounds/primary-wortel-banner.png')] bg-cover bg-top" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_43%,rgba(255,255,255,0.68)_0%,rgba(255,255,255,0.44)_20%,rgba(255,255,255,0.05)_44%,rgba(255,255,255,0)_70%)]" />
+        <LandingHeader />
+
+        <div className="relative z-10 mx-auto flex h-full min-h-[760px] max-w-[720px] flex-col items-center justify-center px-5 pb-16 pt-36 text-center md:min-h-[720px] md:pb-24 md:pt-28">
+          <h1 className="text-[76px] font-black leading-[0.84] tracking-normal text-[#071226] sm:text-[112px] lg:text-[150px]">
             Get
             <br />
             moving<span className="text-[#FF7900]">!</span>
           </h1>
-          <p className="mt-[clamp(0.85rem,3.5vw,1.2rem)] max-w-[22rem] text-[clamp(1.05rem,4.25vw,1.34rem)] font-black leading-[1.32] text-[#071226] sm:max-w-[540px] sm:text-[27px]">
+          <p className="mt-8 max-w-[560px] text-[24px] font-black leading-[1.35] text-[#071226] sm:text-[28px]">
             Fast. Friendly. Reliable movers in Cape Town &amp; Paarl.
           </p>
 
-          <button type="button" data-quote-trigger className="mt-[clamp(1.05rem,4.3vw,1.45rem)] inline-flex h-[clamp(3.05rem,12vw,3.85rem)] w-full max-w-[22rem] items-center justify-center gap-[clamp(0.75rem,3.4vw,1.25rem)] rounded-full bg-[#FF7900] px-[clamp(1rem,4.3vw,1.5rem)] text-[clamp(0.95rem,3.9vw,1.18rem)] font-black text-white shadow-[0_18px_38px_rgba(255,121,0,0.28)] transition hover:bg-[#f06f00] sm:h-[80px] sm:max-w-[490px] sm:text-[27px]">
+          <button className="mt-7 inline-flex h-[72px] w-full max-w-[490px] items-center justify-center gap-7 rounded-full bg-[#FF7900] px-8 text-[22px] font-black text-white shadow-[0_18px_38px_rgba(255,121,0,0.28)] transition hover:bg-[#f06f00] sm:h-[82px] sm:text-[28px]">
             <span>Get Your Instant Quote</span>
-            <span className="text-[clamp(1.45rem,6vw,2rem)] leading-none" aria-hidden="true">
+            <span className="text-[40px] leading-none" aria-hidden="true">
               →
             </span>
           </button>
-          <p className="mt-[clamp(0.7rem,3vw,1rem)] w-full max-w-[22rem] text-center text-[clamp(0.82rem,3.5vw,1rem)] font-extrabold leading-snug text-[#071226] sm:max-w-none">
-            No calls. No waiting. Just move.
-          </p>
+          <p className="mt-5 text-[17px] font-extrabold leading-6 text-[#071226]">No calls. No waiting. Just move.</p>
         </div>
       </section>
 
-      <section className="relative z-20 -mt-[clamp(1.9rem,7vw,2.35rem)] px-[clamp(1.35rem,6vw,1.75rem)] pb-[clamp(2rem,8vw,2.5rem)] sm:px-8 md:mt-0 md:bg-[#FFF3E1] md:px-[52px] md:py-[30px]">
-        <div className="mx-auto grid max-w-[1180px] grid-cols-4 gap-0 rounded-[clamp(1.45rem,6vw,2rem)] bg-white/90 px-[clamp(0.45rem,2vw,0.75rem)] py-[clamp(1.6rem,6.4vw,2.2rem)] shadow-[0_28px_70px_rgba(15,23,42,0.12)] backdrop-blur-sm md:grid-cols-2 md:gap-8 md:rounded-none md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-0 xl:grid-cols-4 xl:gap-[56px]">
+      <section className="bg-[#FFF3E1] px-5 py-8 sm:px-8 lg:px-[52px] lg:py-[32px]">
+        <div className="mx-auto grid max-w-[1180px] gap-8 sm:grid-cols-2 xl:grid-cols-4 xl:gap-[58px]">
           {features.map((feature) => (
-            <div key={feature.title} className="border-r border-[#E7DDCF] last:border-r-0 md:border-r-0">
-              <FeatureCard title={feature.title} description={feature.description} icon={feature.icon} />
-            </div>
+            <FeatureCard
+              key={feature.title}
+              title={feature.title}
+              description={feature.description}
+              icon={feature.icon}
+            />
           ))}
-        </div>
-      </section>
-
-      <section id="how-it-works" className="scroll-mt-6 px-[clamp(1rem,5vw,1.5rem)] pb-14 pt-3 md:px-6 md:pb-20 md:pt-8">
-        <div className="mx-auto max-w-[1240px] rounded-[1.6rem] border border-[#EBDDCB] bg-[#FFFCF6] px-[clamp(1.1rem,5vw,1.6rem)] py-9 shadow-[0_18px_70px_rgba(15,23,42,0.04)] md:rounded-[2rem] md:px-11 md:py-16 lg:px-16">
-          <div className="text-center">
-            <p className="text-[0.8rem] font-black uppercase tracking-[0.24em] text-[#FF7900] md:text-[1rem]">How it works</p>
-            <h2 className="mt-3 text-[clamp(2rem,8.2vw,2.55rem)] font-black leading-[0.98] text-[#071226] md:mt-5 md:text-[clamp(3rem,5vw,4.25rem)]">
-              Moving made simple<span className="text-[#FF7900]">.</span>
-            </h2>
-            <p className="mt-4 text-[0.95rem] font-medium leading-6 text-[#071226] md:text-[1.2rem]">
-              Three easy steps to a stress-free move.
-            </p>
-          </div>
-
-          <div className="mt-7 space-y-3.5 lg:mt-16 lg:grid lg:grid-cols-3 lg:gap-8 lg:space-y-0">
-            {howItWorks.map((item, index) => (
-              <article
-                key={item.step}
-                className="relative rounded-[1.35rem] bg-white px-4 py-4 shadow-[0_12px_34px_rgba(15,23,42,0.08)] lg:bg-transparent lg:p-0 lg:text-center lg:shadow-none"
-              >
-                {index < howItWorks.length - 1 ? (
-                  <div className="absolute left-[78%] top-[6.4rem] hidden w-[36%] border-t-[0.4rem] border-dotted border-[#D9D0C3] lg:block" />
-                ) : null}
-                {index < howItWorks.length - 1 ? (
-                  <div className="absolute left-[2.3rem] top-[6.25rem] h-[3.3rem] border-l-[0.35rem] border-dotted border-[#D9D0C3] lg:hidden" />
-                ) : null}
-
-                <span className="absolute -left-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-[#FF7900] text-[1rem] font-black text-white lg:left-2 lg:top-3 lg:h-12 lg:w-12 lg:text-[1.55rem]">
-                  {item.step}
-                </span>
-
-                <div className="grid grid-cols-[7.2rem_1fr] items-center gap-4 lg:block">
-                  <div className="relative flex aspect-square items-center justify-center overflow-visible rounded-full bg-[#FFF3E7] lg:mx-auto lg:h-[15.5rem] lg:w-[15.5rem]">
-                    <Image
-                      src={item.image}
-                      alt={item.imageAlt}
-                      width={566}
-                      height={544}
-                      unoptimized
-                      className="h-[112%] w-[112%] object-contain lg:h-[106%] lg:w-[106%]"
-                    />
-                  </div>
-                  <div className="lg:mt-8">
-                    <h3 className="text-[1.08rem] font-black leading-tight text-[#071226] lg:text-[2rem]">{item.title}</h3>
-                    <p className="mt-2 max-w-[15rem] text-[0.9rem] font-medium leading-6 text-[#071226] lg:mx-auto lg:mt-3 lg:text-[1.15rem] lg:leading-7">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="mt-8 rounded-[1.35rem] bg-[#FFF3E7] px-5 py-5 lg:mt-16 lg:rounded-[1.5rem] lg:px-9 lg:py-8">
-            <div className="grid grid-cols-2 gap-y-5 divide-x-0 divide-y divide-[#E6D8C8] lg:grid-cols-4 lg:gap-y-0 lg:divide-x lg:divide-y-0">
-              {assurances.map((item, index) => (
-                <div
-                  key={item.title}
-                  className={`flex gap-3 text-left text-[#071226] lg:px-7 ${index % 2 === 1 ? "pl-4 lg:pl-7" : "pr-4 lg:pr-7"} ${index > 1 ? "pt-5 lg:pt-0" : "pb-5 lg:pb-0"}`}
-                >
-                  <div className="h-9 w-9 shrink-0 text-[#FF7900] lg:h-12 lg:w-12">{item.icon}</div>
-                  <div>
-                    <h3 className="text-[0.88rem] font-black leading-5 md:text-[1.05rem]">{item.title}</h3>
-                    <p className="mt-1 text-[0.78rem] font-medium leading-5 md:text-[0.95rem]">{item.description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="services" className="scroll-mt-6 px-[clamp(1rem,5vw,1.5rem)] pb-14 pt-0 md:px-6 md:pb-20">
-        <div className="mx-auto max-w-[1240px] rounded-[1.6rem] border border-[#EBDDCB] bg-[#FFFCF6] px-[clamp(1.1rem,5vw,1.6rem)] py-9 shadow-[0_18px_70px_rgba(15,23,42,0.04)] md:rounded-[2rem] md:px-7 md:py-14 lg:px-9">
-          <div className="text-center">
-            <p className="text-[0.8rem] font-black uppercase tracking-[0.24em] text-[#FF7900] md:text-[1rem]">Our services</p>
-            <h2 className="mx-auto mt-3 max-w-[24rem] text-[clamp(1.9rem,7.7vw,2.42rem)] font-black leading-[1.02] text-[#071226] md:mt-5 md:max-w-[44rem] md:text-[clamp(3rem,4.6vw,4rem)]">
-              Moving solutions for every need<span className="text-[#FF7900]">.</span>
-            </h2>
-            <p className="mx-auto mt-3 max-w-[23rem] text-[0.92rem] font-medium leading-6 text-[#071226] md:mt-5 md:max-w-[34rem] md:text-[1.12rem] md:leading-8">
-              Reliable, professional &amp; stress-free moving services tailored for you.
-            </p>
-          </div>
-
-          <div className="mt-7 space-y-3.5 lg:mt-12 lg:grid lg:grid-cols-4 lg:gap-5 lg:space-y-0">
-            {services.map((service) => (
-              <article
-                id={service.id}
-                key={service.title}
-                className="group relative scroll-mt-24 rounded-[1.35rem] bg-white px-3 py-3 shadow-[0_12px_34px_rgba(15,23,42,0.08)] lg:flex lg:min-h-[32rem] lg:flex-col lg:rounded-[1.35rem] lg:border lg:border-[#EBDDCB] lg:bg-[#FFFCF6] lg:p-5 lg:text-center lg:shadow-none"
-              >
-                <div className="grid grid-cols-[7rem_1fr] items-center gap-3 lg:block">
-                  <div className="relative flex aspect-[1.15/0.9] items-center justify-center overflow-hidden rounded-[1rem] bg-[#FFF3E7] lg:mx-auto lg:aspect-[1.16/0.86] lg:w-full lg:rounded-[1rem] lg:bg-transparent">
-                    <Image
-                      src={service.image}
-                      alt={service.imageAlt}
-                      width={566}
-                      height={544}
-                      unoptimized
-                      className="h-full w-full object-contain transition lg:h-[105%] lg:w-[105%] lg:group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="lg:mt-7">
-                    <h3 className="text-[1.02rem] font-black leading-tight text-[#071226] lg:text-[1.55rem]">{service.title}</h3>
-                    <p className="mt-2 text-[0.84rem] font-medium leading-5 text-[#071226] lg:mx-auto lg:mt-5 lg:max-w-[13.5rem] lg:text-[1rem] lg:leading-7">
-                      {service.description}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-auto hidden rounded-[1rem] bg-[#FFF3E7] px-4 py-4 text-left lg:flex lg:items-center lg:gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-[#FF7900] text-[#FF7900]">
-                    <svg viewBox="0 0 20 20" fill="none" className="h-3.5 w-3.5">
-                      <path d="M5 10.5L8.5 14L15 6.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                  <span className="text-[0.9rem] font-black leading-5 text-[#071226]">{service.note}</span>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="mt-6 hidden items-center justify-between rounded-[1.35rem] bg-[#FFF3E7] px-8 py-7 lg:flex">
-            <div className="flex items-center gap-5 text-left text-[#071226]">
-              <div className="h-12 w-12 shrink-0 text-[#FF7900]">{assurances[0].icon}</div>
-              <div>
-                <h3 className="text-[1.2rem] font-black leading-6">Fully Insured &amp; On-Time Guarantee</h3>
-                <p className="mt-1 text-[0.98rem] font-medium">Your belongings are in safe hands. We show up on time, every time.</p>
-              </div>
-            </div>
-            <button type="button" data-quote-trigger className="inline-flex h-14 min-w-[20rem] items-center justify-center gap-8 rounded-full bg-[#FF7900] px-8 text-[1rem] font-black text-white shadow-[0_16px_34px_rgba(255,121,0,0.24)] transition hover:bg-[#f06f00]">
-              <span>Get Your Instant Quote</span>
-              <span className="text-[1.8rem] leading-none" aria-hidden="true">
-                →
-              </span>
-            </button>
-          </div>
-
-          <div className="mt-4 rounded-[1.25rem] bg-[#FFF3E7] px-5 py-5 lg:hidden">
-            <div className="flex items-start gap-4 text-left text-[#071226]">
-              <div className="h-10 w-10 shrink-0 text-[#FF7900]">{assurances[0].icon}</div>
-              <div>
-                <h3 className="text-[1.05rem] font-black leading-6">Fully Insured &amp; On-Time Guarantee</h3>
-                <p className="mt-1 text-[0.9rem] font-medium leading-6">
-                  Your belongings are in safe hands. We show up on time, every time.
-                </p>
-              </div>
-            </div>
-
-            <button type="button" data-quote-trigger className="mt-5 inline-flex h-[3.35rem] w-full items-center justify-center gap-8 rounded-full bg-[#FF7900] px-6 text-[0.98rem] font-black text-white shadow-[0_16px_34px_rgba(255,121,0,0.24)] transition hover:bg-[#f06f00]">
-              <span>Get Your Instant Quote</span>
-              <span className="text-[1.6rem] leading-none" aria-hidden="true">
-                →
-              </span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section id="rates" className="scroll-mt-6 px-[clamp(1rem,5vw,1.5rem)] pb-14 pt-0 md:px-6 md:pb-20">
-        <div className="mx-auto max-w-[1240px] overflow-hidden rounded-[1.6rem] border border-[#EBDDCB] bg-[#FFFCF6] shadow-[0_18px_70px_rgba(15,23,42,0.04)] md:rounded-[2rem]">
-          <div className="grid gap-0 lg:grid-cols-[1.05fr_0.95fr]">
-            <div className="px-[clamp(1.1rem,5vw,1.6rem)] py-9 md:px-11 md:py-14 lg:px-14 lg:py-16">
-              <p className="text-[0.8rem] font-black uppercase tracking-[0.24em] text-[#FF7900] md:text-[1rem]">Starting rates</p>
-              <h2 className="mt-3 max-w-[35rem] text-[clamp(2.15rem,8.4vw,2.8rem)] font-black leading-[0.98] text-[#071226] md:mt-4 md:text-[clamp(3.15rem,5vw,4.45rem)]">
-                Moving services from R950<span className="text-[#FF7900]">.</span>
-              </h2>
-              <p className="mt-4 max-w-[35rem] text-[0.96rem] font-medium leading-6 text-[#071226] md:text-[1.15rem] md:leading-8">
-                Whether it is a few items, a home move, or an office move, get an instant estimate based on what you are moving, where you are going, and when you need us.
-              </p>
-
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                {[
-                  ["Move size", "A few items, home, or office"],
-                  ["Route distance", "Collection and delivery locations"],
-                  ["Date & time", "Availability checked before booking"],
-                  ["Extras", "Packing, labour, boxes, and more"],
-                ].map(([title, description]) => (
-                  <div key={title} className="flex items-start gap-3">
-                    <Image
-                      src="/favicon_io/apple-touch-icon.png"
-                      alt=""
-                      width={24}
-                      height={24}
-                      className="mt-0.5 h-6 w-6 shrink-0"
-                    />
-                    <p className="text-[0.88rem] font-semibold leading-6 text-[#586174]">
-                      <span className="font-black text-[#071226]">{title}:</span> {description}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-7">
-                <button type="button" data-quote-trigger className="inline-flex h-[3.55rem] w-full items-center justify-center gap-7 rounded-full bg-[#FF7900] px-8 text-[1rem] font-black text-white shadow-[0_16px_34px_rgba(255,121,0,0.24)] transition hover:bg-[#f06f00] sm:w-auto">
-                  <span>Get Instant Quote</span>
-                  <span className="text-[1.65rem] leading-none" aria-hidden="true">
-                    →
-                  </span>
-                </button>
-              </div>
-            </div>
-
-            <div className="bg-[#FFF3E7] px-[clamp(1.1rem,5vw,1.6rem)] pb-6 pt-2 md:px-11 lg:flex lg:flex-col lg:justify-between lg:px-10 lg:pb-10 lg:pt-8">
-              <div className="relative mx-auto flex h-[15rem] max-w-[24rem] items-end justify-center overflow-hidden md:h-[20rem] lg:h-[24rem]">
-                <Image
-                  src="/carrots/thumbsup-carrot.png"
-                  alt="Happy carrot giving thumbs up"
-                  width={1536}
-                  height={1024}
-                  unoptimized
-                  className="h-[18rem] w-[18rem] object-contain md:h-[24rem] md:w-[24rem] lg:h-[28rem] lg:w-[28rem]"
-                />
-              </div>
-              <div className="rounded-[1.25rem] bg-white px-4 py-4 md:px-5 md:py-5">
-                <p className="text-[0.78rem] font-black uppercase tracking-[0.18em] text-[#FF7900]">Every quote can include</p>
-                <div className="mt-4 grid grid-cols-2 gap-3">
-                  {pricingIncludes.map((item) => (
-                    <div key={item.title} className="flex items-center gap-3 text-[#071226]">
-                      <div className="h-8 w-8 shrink-0 text-[#FF7900]">{item.icon}</div>
-                      <h3 className="text-[0.82rem] font-black leading-4 md:text-[0.92rem]">{item.title}</h3>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <FaqSection />
-
-      <section id="contact" className="scroll-mt-6 px-[clamp(1rem,5vw,1.5rem)] pb-14 pt-0 md:px-6 md:pb-20">
-        <div className="mx-auto max-w-[1240px] rounded-[1.6rem] border border-[#EBDDCB] bg-[#FFFCF6] px-[clamp(1.1rem,5vw,1.6rem)] py-9 shadow-[0_18px_70px_rgba(15,23,42,0.04)] md:rounded-[2rem] md:px-9 md:py-14 lg:px-9">
-          <div className="text-center">
-            <p className="text-[0.8rem] font-black uppercase tracking-[0.24em] text-[#FF7900] md:text-[1rem]">Contact us</p>
-            <h2 className="mx-auto mt-3 max-w-[24rem] text-[clamp(2rem,8.2vw,2.6rem)] font-black leading-[1.02] text-[#071226] md:mt-4 md:max-w-[42rem] md:text-[clamp(3.15rem,4.7vw,4.15rem)]">
-              Let's make your move happen<span className="text-[#FF7900]">.</span>
-            </h2>
-            <p className="mx-auto mt-4 max-w-[23rem] text-[0.95rem] font-medium leading-6 text-[#071226] md:text-[1.15rem] md:leading-8">
-              Have a question or ready to book?
-              <br />
-              We're here to help.
-            </p>
-          </div>
-
-          <div className="mt-7 lg:grid lg:grid-cols-[1.35fr_0.9fr] lg:gap-6">
-            <div className="rounded-[1.5rem] bg-[#FFF3E7] pt-4 md:px-5 lg:grid lg:grid-cols-[0.9fr_1fr] lg:items-center lg:px-8 lg:py-8">
-              <div className="flex justify-center lg:block">
-                <Image
-                  src="/carrots/carrot-on-the-phone.png"
-                  alt="Happy carrot speaking on the phone"
-                  width={278}
-                  height={508}
-                  unoptimized
-                  loading="eager"
-                  className="h-[12rem] w-auto object-contain lg:h-[29rem]"
-                />
-              </div>
-
-              <div className="rounded-[1.35rem] bg-white px-4 py-3 shadow-[0_12px_34px_rgba(15,23,42,0.08)] lg:bg-transparent lg:p-0 lg:shadow-none">
-                {contactMethods.map((method, index) => (
-                  <div
-                    key={method.title}
-                    className={`grid min-w-0 grid-cols-[3.4rem_minmax(0,1fr)_1rem] items-center gap-3 py-3 text-left text-[#071226] sm:grid-cols-[3.6rem_minmax(0,1fr)_1.2rem] lg:grid-cols-[4.1rem_minmax(0,1fr)] lg:gap-4 lg:py-5 ${
-                      index > 0 ? "border-t border-[#E6D8C8]" : ""
-                    }`}
-                  >
-                    <div className="flex h-12 w-12 max-w-full items-center justify-center rounded-[0.9rem] border border-[#FFB46E] text-[#FF7900] lg:h-14 lg:w-14">
-                      {method.icon}
-                    </div>
-                    <div className="min-w-0">
-                      <h3 className="text-[0.78rem] font-black leading-5 lg:text-[0.95rem]">{method.title}</h3>
-                      <p className="break-words text-[0.92rem] font-black leading-5 lg:text-[1.08rem]">{method.value}</p>
-                      <p className="mt-0.5 break-words text-[0.74rem] font-medium leading-5 lg:text-[0.9rem]">{method.description}</p>
-                    </div>
-                    <span className="flex h-8 w-5 items-center justify-end text-[#FF7900] lg:hidden" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5">
-                        <path d="M9 5L16 12L9 19" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </span>
-                  </div>
-                ))}
-
-              </div>
-            </div>
-
-            <ContactForm />
-          </div>
-
         </div>
       </section>
     </main>
